@@ -10,6 +10,10 @@ A reproducible, systems-focused laboratory for understanding and measuring high-
 - Profile and optimize real bottlenecks. Document every performance claim with an experiment configuration and reproducible raw results.
 - Contribute meaningful fixes and performance work to upstream inference engines (vLLM, SGLang, FlashInfer).
 
+## Career-aligned roadmap
+
+**Target roles:** ML Systems, AI Platform, Model Serving, Inference Infrastructure, and Inference Runtime Developer Productivity. See the [24-week job-aligned roadmap and skills gap analysis](docs/02-career-roadmap-ml-systems.md). The first milestone remains [hardware setup](docs/01-hardware-setup.md) on the in-progress M0 branch/PR.
+
 ## Milestones
 
 | Milestone | Deliverable | Status |
