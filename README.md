@@ -16,13 +16,34 @@ A reproducible, systems-focused laboratory for understanding and measuring high-
 | --- | --- | --- |
 | M0 | Hardware/system inventory and reproducible experiment setup | In progress |
 | M1 | Minimal autoregressive decode and KV-cache study on Mac | Planned |
-| M2 | Streaming benchmark client with JSONL results, TTFT/TPOT metrics | Planned |
+| M2 | Streaming benchmark client with JSONL results, TTFT/TPOT metrics | Mock-backed implementation; real backend validation pending |
 | M3 | vLLM/SGLang on NVIDIA GPU with controlled comparisons | Planned |
 | M4 | Scheduling/continuous batching and KV-cache experiments | Planned |
 | M5 | GPU profiling and one documented optimization | Planned |
 | M6 | Upstream issue + reviewed open-source PR | Planned |
 
 ## Getting started
+
+### Run the streaming benchmark locally
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m benchmark.runner --mock --config examples/mock.json --output results/mock-demo
+.venv/bin/python -m benchmark.report results/mock-demo/summary.json
+```
+
+The demo starts and stops its own loopback SSE server. It needs no model, GPU,
+or API key. Use a new output directory for each run. These are **synthetic**
+measurements of the benchmark plumbing, not GPU/model performance numbers.
+
+See [the benchmark guide](docs/02-streaming-benchmark.md) for the metric contract,
+fault scenarios, external serving commands, and how this fits AI infrastructure.
+See [local validation results](docs/03-mock-validation.md) for tests and three
+synthetic repetitions.
+
+### Collect hardware information
 
 **Start with [`docs/01-hardware-setup.md`](docs/01-hardware-setup.md).** It contains the first commands for both an NVIDIA GPU machine and a 64 GB Apple Silicon Mac. Do not publish credentials, host IPs, or model access tokens in experiment logs.
 

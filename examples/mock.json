@@ -1,0 +1,11 @@
+{
+  "base_url": "http://127.0.0.1:8000/v1",
+  "model": "mock-model",
+  "prompt": "Explain prefill and decode in two sentences.",
+  "requests": 12,
+  "concurrency": 3,
+  "warmup": 1,
+  "max_tokens": 32,
+  "timeout_s": 10,
+  "temperature": 0
+}
